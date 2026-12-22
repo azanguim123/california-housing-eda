@@ -1,9 +1,11 @@
 # California Housing — Exploratory Data Analysis (EDA)
 
+[![CI](https://github.com/azanguim123/california-housing-eda/actions/workflows/ci.yml/badge.svg)](https://github.com/azanguim123/california-housing-eda/actions/workflows/ci.yml)
+
 End-to-end EDA and linear-regression project on the California Housing
 dataset: predicting median house value from district-level features.
 
-> 🚧 Work in progress — built step by step.
+> ✅ All 5 steps completed — built step by step (one commit per step).
 
 ## 📋 Project Description
 This project explores the California Housing dataset (17,000 districts, 9 numeric
@@ -33,6 +35,19 @@ conda activate california
 pip install -r requirements.txt
 ```
 
+## ▶️ Usage
+
+```bash
+# Full analysis with figures and comments
+jupyter notebook notebook/eda_anlaysis.ipynb
+
+# Same pipeline without Jupyter: writes outputs/cleaned_data.csv and outputs/model_metrics.csv
+python -m src.eda
+
+# Unit tests
+pytest -q
+```
+
 ## 🔍 Analysis Workflow
 - [x] **Step 0** — Setup & first look at the data
 - [x] **Step 1a** — Data integrity checks (missing values, duplicates, dtypes)
@@ -40,7 +55,7 @@ pip install -r requirements.txt
 - [x] Step 2 — Descriptive statistics & correlation
 - [x] Step 3 — Visualizations
 - [x] Step 4 — Linear regression model
-- [ ] Step 5 — Export & HTML report
+- [x] Step 5 — Export & HTML report
 
 ## 🧹 Cleaning Decisions
 
@@ -96,4 +111,21 @@ in Step 4 — **confirmed in Step 4** (see below).
 - **The cap is the main weakness**: capped districts are underestimated by **116k $ on average** (RMSE 158k $ vs 60k $ for the others). Errors also grow with the value, and 16 predictions are negative.
 - **Outlier decision confirmed**: training without the 9 % IQR outliers is slightly *worse* (68.8k $ vs 68.1k $), and removing capped districts from training does not help on the others (59.8k $ in both cases).
 - **Next**: log-transformed target and non-linear models (random forest, gradient boosting) for the coastal effect.
+
+### Step 5 — Export & HTML report
+
+| File | Content |
+|---|---|
+| `outputs/cleaned_data.csv` | 17,000 districts, raw columns + 3 engineered ratios |
+| `outputs/model_metrics.csv` | baseline vs linear regression metrics |
+| `outputs/outlier_summary.csv` | IQR outlier counts and bounds per column |
+| `outputs/report.html` | automated profiling report (ydata-profiling) – download and open in a browser |
+| `outputs/figures/` | all figures used above |
+
+## ✅ Conclusion
+
+1. The data is **clean** (no missing values, no duplicates) but **capped** on house value (4.8 % of districts) and income.
+2. **Income and location** drive house values; raw counts mostly measure district size and are redundant.
+3. A **linear regression explains 66 % of the variance** (RMSE 68k $, 42 % less error than a naive baseline) but underestimates capped and expensive coastal districts.
+4. Outliers were **kept**, and the model confirmed that removing them does not help.
 
