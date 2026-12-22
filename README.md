@@ -38,7 +38,7 @@ pip install -r requirements.txt
 - [x] **Step 1a** — Data integrity checks (missing values, duplicates, dtypes)
 - [x] Step 1b — Outlier detection (IQR method)
 - [x] Step 2 — Descriptive statistics & correlation
-- [ ] Step 3 — Visualizations
+- [x] Step 3 — Visualizations
 - [ ] Step 4 — Linear regression model
 - [ ] Step 5 — Export & HTML report
 
@@ -68,4 +68,14 @@ in Step 4.
 - Engineered ratio **`bedrooms_per_room`** (r = −0.26) beats every raw count: raw counts measure district *size*, ratios describe the *homes*.
 - **Multicollinearity**: rooms, bedrooms, households and population are near-duplicates (r > 0.9).
 - The target is **right-skewed and capped**: mean 207k $ vs median 180k $, and **814 districts (4.8 %) sit at 500,001 $**.
+
+### Step 3 — Visualizations
+| | |
+|---|---|
+| ![Target distribution](outputs/figures/01_target_distribution.png) | ![Income vs value](outputs/figures/02_income_vs_value.png) |
+| ![Geographic map](outputs/figures/03_geographic_map.png) | ![Correlation matrix](outputs/figures/04_correlation_heatmap.png) |
+
+- **Location is the hidden driver**: expensive districts follow the coast. Median value is about **260k $ in the Bay Area, 212k $ around Los Angeles, 125k $ elsewhere**, which is not linear in longitude/latitude.
+- **Two caps in the data**: house value (500,001 $, 814 districts) and income (15.0001, 38 districts). Peaks at round amounts (137,500 $, 162,500 $...) suggest bracketed values.
+- `bedrooms_per_room` is strongly linked to income (r = −0.62), so its information partly overlaps.
 
