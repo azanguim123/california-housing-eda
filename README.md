@@ -20,7 +20,7 @@ Python · Pandas · NumPy · Matplotlib · Seaborn · scikit-learn · ydata-prof
 ```
 california-housing-eda/
 ├── data/            # raw dataset (read-only)
-├── notebook/        # Jupyter analysis (eda_anlaysis.ipynb)
+├── notebook/        # Jupyter analysis (eda_analysis.ipynb)
 ├── outputs/         # cleaned data & generated reports
 ├── src/             # script version of the analysis (eda.py, shared with the notebook)
 ├── tests/           # unit tests (pytest)
@@ -39,7 +39,7 @@ pip install -r requirements.txt
 
 ```bash
 # Full analysis with figures and comments
-jupyter notebook notebook/eda_anlaysis.ipynb
+jupyter notebook notebook/eda_analysis.ipynb
 
 # Same pipeline without Jupyter: writes outputs/cleaned_data.csv and outputs/model_metrics.csv
 python -m src.eda
