@@ -18,9 +18,10 @@ Python · Pandas · NumPy · Matplotlib · Seaborn · scikit-learn · ydata-prof
 ```
 california-housing-eda/
 ├── data/            # raw dataset (read-only)
-├── notebooks/       # Jupyter analysis
+├── notebook/        # Jupyter analysis (eda_anlaysis.ipynb)
 ├── outputs/         # cleaned data & generated reports
-├── src/             # script version of the analysis
+├── src/             # script version of the analysis (eda.py, shared with the notebook)
+├── tests/           # unit tests (pytest)
 ├── requirements.txt
 └── README.md
 ```
@@ -36,7 +37,7 @@ pip install -r requirements.txt
 - [x] **Step 0** — Setup & first look at the data
 - [x] **Step 1a** — Data integrity checks (missing values, duplicates, dtypes)
 - [x] Step 1b — Outlier detection (IQR method)
-- [ ] Step 2 — Descriptive statistics & correlation
+- [x] Step 2 — Descriptive statistics & correlation
 - [ ] Step 3 — Visualizations
 - [ ] Step 4 — Linear regression model
 - [ ] Step 5 — Export & HTML report
@@ -59,3 +60,12 @@ would (1) discard up to ~20% of the data, (2) bias the model toward
 average-sized districts, and (3) ignore the most economically important
 markets. The impact will be re-evaluated visually via the residuals plot
 in Step 4.
+
+## 📊 Findings
+
+### Step 2 — Descriptive statistics & correlation
+- **`median_income` is by far the strongest predictor** (r = 0.69); no other feature reaches |r| = 0.3.
+- Engineered ratio **`bedrooms_per_room`** (r = −0.26) beats every raw count: raw counts measure district *size*, ratios describe the *homes*.
+- **Multicollinearity**: rooms, bedrooms, households and population are near-duplicates (r > 0.9).
+- The target is **right-skewed and capped**: mean 207k $ vs median 180k $, and **814 districts (4.8 %) sit at 500,001 $**.
+
